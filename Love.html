@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You My Darling!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9acb, #ff4f81);
+      overflow-x: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 3rem;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.4rem;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ffdde8;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.8); opacity: 0; }
+    }
+
+    .love-box {
+      margin-top: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column; /* stack elements vertically */
+      align-items: center;    /* center content */
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      background: white;
+      color: #ff2e63;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #ffe8f0;
+    }
+
+    .photo {
+      margin-top: 30px;
+    }
+
+    .photo img {
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,0,100,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✨ I Love You So Much ✨</h1>
+
+  <div class="love-box">
+    <p>
+      This wasn't exactly my homework but it does help with review!!
+      So I wanted to make a little website to show you how much I love I have for ✨ My Sweet Girl ✨
+    </p>
+    <p>You are my favorite person EVER!</p>
+    <p>❤️ Hehehe ❤️</p>
+
+    <!-- Button is now inside the love-box and stacked below text -->
+    <button class="button" onclick="showMessage()">💖 Click for a Surprise 💖</button>
+  </div>
+
+  <!-- Hidden photo and message -->
+  <div class="photo" id="photo" style="display:none;">
+    <img src="https://scontent-atl3-3.xx.fbcdn.net/v/t39.30808-6/557822828_122248029758018843_2932867646307234296_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=833d8&_nc_ohc=mxAyXWtRL_oQ7kNvwHjLoeK&_nc_oc=Adlm7Brbv89mGcwZfnvKiLIBNvgcL2IJH-yZZtBVLC0S_yDNnTNgXrXF9F0QnceFPNY&_nc_zt=23&_nc_ht=scontent-atl3-3.xx&_nc_gid=lhiqiVASvqBMUJfRY4Gw7w&oh=00_AfnZ9Yzfc_pCVik-Fiqf3e_uPpxP0jC8urj0t5X4YjcQiw&oe=6936DBF2" alt="Our Photo">
+  </div>
+
+  <h2 id="message" style="display:none; margin-top:20px; font-size:2rem;">
+    ❤️ You are the best thing that ever happened to me my sleepybutt MWAHH MWAHH MWAHH! ❤️
+  </h2>
+
+  <script>
+    function showMessage() {
+      document.getElementById('message').style.display = 'block';
+      document.getElementById('photo').style.display = 'block';
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.bottom = '0px';
+      heart.style.fontSize = (Math.random() * 30 + 10) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
